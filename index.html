@@ -44,7 +44,6 @@
       overflow-x: hidden;
     }
 
-    /* Metallic Gold Foil Text */
     .gold-foil {
       background: linear-gradient(
         135deg,
@@ -66,7 +65,6 @@
       }
     }
 
-    /* Orbital Rings */
     .orbit-ring {
       border: 1px solid rgba(212, 175, 55, 0.16);
       border-radius: 9999px;
@@ -89,4 +87,637 @@
 
     @keyframes spinReverse {
       from { transform: translate(-50%, -50%) rotate(360deg); }
-      
+      to { transform: translate(-50%, -50%) rotate(0deg); }
+    }
+
+    .luxury-card {
+      background: linear-gradient(160deg, rgba(15, 22, 46, 0.9) 0%, rgba(7, 10, 22, 0.95) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(243, 208, 138, 0.15);
+      backdrop-filter: blur(12px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .luxury-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(243, 208, 138, 0.6);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.16);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="selection:bg-gold selection:text-obsidian">
+
+  <canvas id="starfield"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating Ambient Sound Toggle -->
+  <button
+    id="audio-toggle"
+    type="button"
+    aria-label="Toggle Celestial Chimes"
+    class="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full border border-gold/40 bg-midnight/90 px-4 py-2.5 text-xs font-medium tracking-widest text-goldLight shadow-lg backdrop-blur-md transition hover:border-gold hover:bg-navyCard"
+  >
+    <span id="audio-dot" class="h-2 w-2 rounded-full bg-gold/50"></span>
+    <span id="audio-label">PLAY AMBIENCE</span>
+  </button>
+
+  <!-- HERO SECTION -->
+  <header class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-5 py-20 text-center">
+    <div class="orbit-ring spin-slow left-1/2 top-1/2 h-[340px] w-[340px] sm:h-[540px] sm:w-[540px]">
+      <span class="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-gold shadow-[0_0_14px_#F3D08A]"></span>
+    </div>
+    <div class="orbit-ring spin-reverse left-1/2 top-1/2 h-[480px] w-[480px] border-dashed sm:h-[760px] sm:w-[760px]">
+      <span class="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-goldLight"></span>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-3xl">
+      <div class="mb-5 inline-flex items-center gap-3 rounded-full border border-gold/30 bg-midnight/70 px-5 py-1.5 text-[11px] uppercase tracking-[0.28em] text-goldLight backdrop-blur-sm">
+        <span>✦</span>
+        <span>Celestial Soirée • Tellapur</span>
+        <span>✦</span>
+      </div>
+
+      <p class="font-serif text-lg italic tracking-wide text-champagne/85 sm:text-2xl">
+        You are cordially invited to step into
+      </p>
+
+      <h1 class="gold-foil mt-2 font-display text-6xl font-black tracking-wider sm:text-8xl md:text-9xl">
+        2027
+      </h1>
+
+      <h2 class="mt-3 font-display text-lg uppercase tracking-[0.25em] text-champagne sm:text-2xl">
+        New Year’s Eve Celebration
+      </h2>
+
+      <div class="mx-auto my-7 flex max-w-xs items-center justify-center gap-3">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent to-gold/60"></div>
+        <span class="text-xs text-gold">❖</span>
+        <div class="h-px flex-1 bg-gradient-to-l from-transparent to-gold/60"></div>
+      </div>
+
+      <div class="mx-auto max-w-lg rounded-2xl border border-gold/30 bg-midnight/75 px-6 py-4 backdrop-blur-md">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-goldLight">Docking Coordinates</p>
+        <p class="mt-1 font-serif text-2xl font-semibold text-champagne sm:text-3xl">
+          Aliens Space Station
+        </p>
+        <p class="mt-0.5 text-sm font-medium tracking-widest text-gold">
+          STATION 6 • FLAT 535 • TELLAPUR, HYDERABAD
+        </p>
+      </div>
+
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-4 text-xs uppercase tracking-[0.22em] text-champagne/90 sm:gap-8 sm:text-sm">
+        <span>Thursday, Dec 31, 2026</span>
+        <span class="text-gold">•</span>
+        <span>8:00 PM Onwards</span>
+      </div>
+
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="#rsvp"
+          class="rounded-full bg-gradient-to-r from-goldDark via-gold to-goldLight px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-obsidian shadow-[0_0_25px_rgba(212,175,55,0.4)] transition hover:scale-105"
+        >
+          Confirm RSVP
+        </a>
+        <a
+          href="#squad"
+          class="rounded-full border border-gold/40 bg-midnight/70 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.22em] text-champagne transition hover:border-gold hover:text-goldLight"
+        >
+          Meet The Squad
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- LIVE COUNTDOWN SECTION -->
+  <section class="reveal relative z-10 mx-auto max-w-4xl px-5 py-14">
+    <div class="luxury-card rounded-3xl p-7 text-center sm:p-10">
+      <p class="text-xs uppercase tracking-[0.3em] text-goldLight">Countdown to Liftoff</p>
+      <h3 class="mt-2 font-display text-2xl text-champagne sm:text-3xl">
+        Final Orbit of 2026
+      </h3>
+
+      <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
+        <div class="rounded-2xl border border-gold/25 bg-obsidian/70 p-4 sm:p-6">
+          <div id="cd-days" class="gold-foil font-display text-3xl font-bold sm:text-5xl">00</div>
+          <div class="mt-2 text-[11px] uppercase tracking-[0.25em] text-champagne/70">Days</div>
+        </div>
+        <div class="rounded-2xl border border-gold/25 bg-obsidian/70 p-4 sm:p-6">
+          <div id="cd-hours" class="gold-foil font-display text-3xl font-bold sm:text-5xl">00</div>
+          <div class="mt-2 text-[11px] uppercase tracking-[0.25em] text-champagne/70">Hours</div>
+        </div>
+        <div class="rounded-2xl border border-gold/25 bg-obsidian/70 p-4 sm:p-6">
+          <div id="cd-mins" class="gold-foil font-display text-3xl font-bold sm:text-5xl">00</div>
+          <div class="mt-2 text-[11px] uppercase tracking-[0.25em] text-champagne/70">Minutes</div>
+        </div>
+        <div class="rounded-2xl border border-gold/25 bg-obsidian/70 p-4 sm:p-6">
+          <div id="cd-secs" class="gold-foil font-display text-3xl font-bold sm:text-5xl">00</div>
+          <div class="mt-2 text-[11px] uppercase tracking-[0.25em] text-champagne/70">Seconds</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENING ITINERARY SECTION -->
+  <section id="schedule" class="reveal relative z-10 mx-auto max-w-5xl px-5 py-16">
+    <div class="text-center">
+      <p class="text-xs uppercase tracking-[0.3em] text-goldLight">Flight Plan</p>
+      <h3 class="mt-2 font-display text-3xl text-champagne sm:text-4xl">Evening Schedule</h3>
+    </div>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2">
+      <div class="luxury-card rounded-2xl p-6">
+        <span class="inline-block rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 text-xs font-semibold tracking-widest text-goldLight">
+          08:00 PM
+        </span>
+        <h4 class="mt-4 font-serif text-2xl font-semibold text-champagne">Welcome Elixirs & Boarding</h4>
+        <p class="mt-2 text-sm leading-relaxed text-champagne/75">
+          Arrive at Station 6 – Flat 535, grab your signature welcome drink, and clear security with the Welcome Committee.
+        </p>
+      </div>
+
+      <div class="luxury-card rounded-2xl p-6">
+        <span class="inline-block rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 text-xs font-semibold tracking-widest text-goldLight">
+          09:30 PM
+        </span>
+        <h4 class="mt-4 font-serif text-2xl font-semibold text-champagne">Grooves, Games & Banter</h4>
+        <p class="mt-2 text-sm leading-relaxed text-champagne/75">
+          High-energy playlist, card showdowns, Dumb Charades, and nonstop laughs leading up to midnight.
+        </p>
+      </div>
+
+      <div class="luxury-card rounded-2xl p-6">
+        <span class="inline-block rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 text-xs font-semibold tracking-widest text-goldLight">
+          11:00 PM
+        </span>
+        <h4 class="mt-4 font-serif text-2xl font-semibold text-champagne">The Midnight Feast</h4>
+        <p class="mt-2 text-sm leading-relaxed text-champagne/75">
+          Curated starters, hot delicacies, and chilled refreshments—personally audited by our Food & Vibe Inspector.
+        </p>
+      </div>
+
+      <div class="luxury-card rounded-2xl p-6">
+        <span class="inline-block rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 text-xs font-semibold tracking-widest text-goldLight">
+          11:59 PM
+        </span>
+        <h4 class="mt-4 font-serif text-2xl font-semibold text-champagne">The 2027 Zero-Gravity Toast</h4>
+        <p class="mt-2 text-sm leading-relaxed text-champagne/75">
+          Glasses raised together as the clock strikes twelve to welcome 2027 in style!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEET THE SQUAD SECTION -->
+  <section id="squad" class="reveal relative z-10 mx-auto max-w-6xl px-5 py-16">
+    <div class="text-center">
+      <p class="text-xs uppercase tracking-[0.3em] text-goldLight">Crew & VIP Fur-Guests</p>
+      <h3 class="mt-2 font-display text-3xl text-champagne sm:text-4xl">Meet The Squad</h3>
+      <p class="mx-auto mt-3 max-w-xl text-sm text-champagne/75">
+        The hosts, toast-masters, food critics, and four-legged security personnel welcoming you to Flat 535. Tap any portrait to view full card.
+      </p>
+    </div>
+
+    <div id="squad-grid" class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </section>
+
+  <!-- VENUE & NAVIGATION SECTION -->
+  <section id="venue" class="reveal relative z-10 mx-auto max-w-4xl px-5 py-16">
+    <div class="luxury-card rounded-3xl p-8 text-center sm:p-12">
+      <p class="text-xs uppercase tracking-[0.3em] text-goldLight">Destination</p>
+      <h3 class="mt-2 font-display text-3xl text-champagne sm:text-4xl">Aliens Space Station</h3>
+      <p class="mt-2 font-serif text-2xl text-goldLight">Station 6, Flat 535</p>
+      <p class="mt-1 text-sm text-champagne/75">Tellapur, Gachibowli–Tellapur Road, Hyderabad, Telangana</p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Aliens+Space+Station+Tellapur+Hyderabad"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-goldDark via-gold to-goldLight px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-obsidian transition hover:scale-105"
+        >
+          <span>📍 Open in Google Maps</span>
+        </a>
+
+        <button
+          id="copy-address-btn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-obsidian/70 px-7 py-3 text-xs font-medium uppercase tracking-[0.2em] text-champagne transition hover:border-gold hover:text-goldLight"
+        >
+          <span id="copy-address-text">📋 Copy Flat Address</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP SECTION -->
+  <section id="rsvp" class="reveal relative z-10 mx-auto max-w-2xl px-5 pb-24 pt-10">
+    <div class="luxury-card rounded-3xl p-8 sm:p-11">
+      <div class="text-center">
+        <p class="text-xs uppercase tracking-[0.3em] text-goldLight">Boarding Pass</p>
+        <h3 class="mt-2 font-display text-3xl text-champagne">RSVP for 2027</h3>
+        <p class="mt-2 text-sm text-champagne/75">Let us know you’re docking at Station 6 – 535!</p>
+      </div>
+
+      <form id="rsvp-form" class="mt-8 space-y-5">
+        <div>
+          <label class="block text-xs uppercase tracking-widest text-goldLight">Your Name</label>
+          <input
+            type="text"
+            id="guest-name"
+            required
+            placeholder="Enter your name"
+            class="mt-2 w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-3 text-sm text-champagne placeholder-champagne/40 focus:border-gold focus:outline-none"
+          />
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label class="block text-xs uppercase tracking-widest text-goldLight">Attendance</label>
+            <select
+              id="guest-status"
+              class="mt-2 w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-3 text-sm text-champagne focus:border-gold focus:outline-none"
+            >
+              <option value="Joining the Countdown!">✨ Yes, Wouldn't Miss It!</option>
+              <option value="Bringing Plus-One Energy">🥂 Yes + Crew</option>
+              <option value="Sending Cheers from Afar">🌙 Sending Wishes</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs uppercase tracking-widest text-goldLight">Number of Guests</label>
+            <select
+              id="guest-count"
+              class="mt-2 w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-3 text-sm text-champagne focus:border-gold focus:outline-none"
+            >
+              <option value="1">1 Astronaut</option>
+              <option value="2">2 Astronauts</option>
+              <option value="3">3 Astronauts</option>
+              <option value="4+">4+ Squad</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-widest text-goldLight">Song Request or Drink Preference</label>
+          <input
+            type="text"
+            id="guest-note"
+            placeholder="E.g., Telugu mass beats, chilled mocktails, extra starters..."
+            class="mt-2 w-full rounded-xl border border-gold/30 bg-obsidian/80 px-4 py-3 text-sm text-champagne placeholder-champagne/40 focus:border-gold focus:outline-none"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-full bg-gradient-to-r from-goldDark via-gold to-goldLight py-4 text-xs font-bold uppercase tracking-[0.25em] text-obsidian shadow-[0_0_25px_rgba(212,175,55,0.35)] transition hover:scale-[1.02]"
+        >
+          Lock My Spot for 2027 ✦
+        </button>
+      </form>
+
+      <div id="rsvp-success" class="mt-6 hidden rounded-2xl border border-gold/40 bg-gold/10 p-5 text-center">
+        <p class="font-display text-lg text-goldLight">Boarding Confirmed!</p>
+        <p id="rsvp-summary" class="mt-1 text-sm text-champagne/90"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-gold/20 bg-obsidian/90 py-10 text-center text-xs tracking-widest text-champagne/60">
+    <p class="font-display text-sm text-goldLight">ALIENS SPACE STATION • STATION 6 • FLAT 535</p>
+    <p class="mt-2">Welcoming 2027 with Good Vibes, Great Food & Unforgettable Company</p>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div
+    id="lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/90 p-4 backdrop-blur-lg"
+  >
+    <div class="luxury-card relative max-w-lg w-full overflow-hidden rounded-3xl">
+      <button
+        id="lightbox-close"
+        type="button"
+        aria-label="Close Modal"
+        class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 bg-obsidian/80 text-goldLight hover:bg-gold hover:text-obsidian"
+      >
+        ✕
+      </button>
+      <div class="aspect-[4/5] w-full bg-midnight">
+        <img id="lightbox-img" src="" alt="" class="h-full w-full object-cover" />
+      </div>
+      <div class="p-6 text-center">
+        <span id="lightbox-badge" class="inline-block rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-goldLight"></span>
+        <h4 id="lightbox-title" class="mt-3 font-display text-xl text-champagne"></h4>
+        <p id="lightbox-desc" class="mt-2 text-sm leading-relaxed text-champagne/80"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. SQUAD DATA (Matches exact files uploaded to root of vinayhacker/New-year)
+    const squadMembers = [
+      {
+        src: '46910.jpeg',
+        badge: 'MISSION COMMAND',
+        title: 'Host & Mission Commander',
+        shortDesc: 'Captain of Station 6 – 535 & architect of the New Year’s Eve festivities.',
+        fullDesc: 'Welcoming everyone aboard Aliens Space Station, Station 6 – Flat 535 for an unforgettable countdown into 2027.'
+      },
+      {
+        src: 'DSC_0292.jpeg',
+        badge: 'CHEERS DIVISION',
+        title: 'Head of Cheers & Midnight Toast',
+        shortDesc: 'Bringing the bubbly, the smiles, and the official countdown cheer.',
+        fullDesc: 'In charge of keeping glasses full, spirits sky-high, and leading the midnight toast as 2027 arrives.'
+      },
+      {
+        src: 'DSC_0308.jpeg',
+        badge: 'QUALITY CONTROL',
+        title: 'Food & Vibe Inspector',
+        shortDesc: 'Strict quality assurance on midnight feasts and chilled drinks.',
+        fullDesc: 'Nothing hits the party table without passing the official taste test and vibe check first.'
+      },
+      {
+        src: 'DSC_0530.jpeg',
+        badge: 'NIGHT OPS',
+        title: 'Late-Night Logistics & Chaos Coordinator',
+        shortDesc: 'Handling post-midnight shenanigans and emergency restocks.',
+        fullDesc: 'On duty from 8 PM till sunrise ensuring peak comedy, late-night calls, and zero dull moments.'
+      },
+      {
+        src: 'DSC_0849_1.jpeg',
+        badge: 'VIP SECURITY',
+        title: 'The Chief Security Officer',
+        shortDesc: 'Guarding the snack table with soulful eyes and velvet ears.',
+        fullDesc: 'Requires a mandatory head-scratch tax from every guest entering Flat 535.'
+      },
+      {
+        src: 'DSC_0862.jpeg',
+        badge: 'RECEPTION CREW',
+        title: 'The Official Welcome Committee',
+        shortDesc: 'Ambassadors on reception duty with wagging tails.',
+        fullDesc: 'Stationed at the door to greet every guest with maximum enthusiasm.'
+      },
+      {
+        src: 'DSC_0866.jpeg',
+        badge: 'AFTER-HOURS CREW',
+        title: 'Midnight Memory Keeper',
+        shortDesc: 'Capturing every candid laugh and countdown moment.',
+        fullDesc: 'Making sure the best moments from Station 6 – 535 are remembered long after 2027 begins.'
+      }
+    ];
+
+    const squadGrid = document.getElementById('squad-grid');
+    squadMembers.forEach((member) => {
+      const card = document.createElement('article');
+      card.className = 'luxury-card group cursor-pointer overflow-hidden rounded-3xl flex flex-col';
+      card.innerHTML = `
+        <div class="relative aspect-[4/5] w-full overflow-hidden bg-midnight">
+          <img
+            src="${member.src}"
+            alt="${member.title}"
+            loading="lazy"
+            class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-80"></div>
+          <span class="absolute left-4 top-4 rounded-full border border-gold/40 bg-obsidian/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-goldLight backdrop-blur-md">
+            ✦ ${member.badge}
+          </span>
+        </div>
+        <div class="flex flex-1 flex-col justify-between p-6 text-center">
+          <div>
+            <h4 class="font-display text-lg text-champagne group-hover:text-goldLight transition">${member.title}</h4>
+            <p class="mt-2 text-xs leading-relaxed text-champagne/75">${member.shortDesc}</p>
+          </div>
+          <span class="mt-4 inline-block text-[11px] uppercase tracking-[0.2em] text-gold">Tap to Expand ↗</span>
+        </div>
+      `;
+      card.addEventListener('click', () => openLightbox(member));
+      squadGrid.appendChild(card);
+    });
+
+    // 2. LIGHTBOX LOGIC
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbBadge = document.getElementById('lightbox-badge');
+    const lbTitle = document.getElementById('lightbox-title');
+    const lbDesc = document.getElementById('lightbox-desc');
+
+    function openLightbox(member) {
+      lbImg.src = member.src;
+      lbImg.alt = member.title;
+      lbBadge.textContent = member.badge;
+      lbTitle.textContent = member.title;
+      lbDesc.textContent = member.fullDesc;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+
+    document.getElementById('lightbox-close').addEventListener('click', () => {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      }
+    });
+
+    // 3. LIVE COUNTDOWN TO JAN 1, 2027 00:00:00 IST
+    const targetDate = new Date('2027-01-01T00:00:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 4. COPY ADDRESS BUTTON
+    document.getElementById('copy-address-btn').addEventListener('click', async () => {
+      const addr = 'Aliens Space Station, Station 6, Flat 535, Tellapur, Hyderabad, Telangana';
+      try {
+        await navigator.clipboard.writeText(addr);
+        const label = document.getElementById('copy-address-text');
+        label.textContent = '✓ Address Copied!';
+        setTimeout(() => (label.textContent = '📋 Copy Flat Address'), 2500);
+      } catch (err) {
+        alert(addr);
+      }
+    });
+
+    // 5. RSVP FORM & CONFETTI BURST
+    document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const status = document.getElementById('guest-status').value;
+      const count = document.getElementById('guest-count').value;
+      const note = document.getElementById('guest-note').value.trim();
+
+      const summary = `${name} (${count}) — ${status}${note ? ` • Note: "${note}"` : ''}`;
+      document.getElementById('rsvp-summary').textContent = summary;
+      document.getElementById('rsvp-success').classList.remove('hidden');
+      launchConfetti();
+    });
+
+    // 6. SCROLL REVEAL OBSERVER
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // 7. STARDUST BACKGROUND CANVAS
+    const starCanvas = document.getElementById('starfield');
+    const sCtx = starCanvas.getContext('2d');
+    let stars = [];
+
+    function resizeStars() {
+      starCanvas.width = window.innerWidth;
+      starCanvas.height = window.innerHeight;
+      stars = Array.from({ length: 85 }, () => ({
+        x: Math.random() * starCanvas.width,
+        y: Math.random() * starCanvas.height,
+        r: Math.random() * 1.6 + 0.3,
+        dy: -(Math.random() * 0.25 + 0.05),
+        alpha: Math.random() * 0.7 + 0.2,
+      }));
+    }
+    resizeStars();
+    window.addEventListener('resize', resizeStars);
+
+    function animateStars() {
+      sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+      stars.forEach((s) => {
+        s.y += s.dy;
+        if (s.y < 0) s.y = starCanvas.height;
+        sCtx.beginPath();
+        sCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        sCtx.fillStyle = `rgba(243, 208, 138, ${s.alpha})`;
+        sCtx.fill();
+      });
+      requestAnimationFrame(animateStars);
+    }
+    animateStars();
+
+    // 8. GOLD CONFETTI ENGINE
+    const confCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confCanvas.getContext('2d');
+    let particles = [];
+
+    function launchConfetti() {
+      confCanvas.width = window.innerWidth;
+      confCanvas.height = window.innerHeight;
+      const colors = ['#D4AF37', '#F3D08A', '#FFF6DF', '#9A7B2C'];
+      particles = Array.from({ length: 120 }, () => ({
+        x: confCanvas.width / 2,
+        y: confCanvas.height * 0.65,
+        vx: (Math.random() - 0.5) * 14,
+        vy: Math.random() * -14 - 4,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 10,
+      }));
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      if (!particles.length) return;
+      cCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.35;
+        p.rot += p.vRot;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        cCtx.restore();
+      });
+      particles = particles.filter((p) => p.y < confCanvas.height + 30);
+      if (particles.length) requestAnimationFrame(animateConfetti);
+    }
+
+    // 9. AMBIENT CELESTIAL CHIMES (Web Audio API)
+    let audioCtx = null;
+    let chimeTimer = null;
+    let isPlaying = false;
+
+    document.getElementById('audio-toggle').addEventListener('click', () => {
+      if (!isPlaying) {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const notes = [523.25, 659.25, 783.99, 987.77, 1046.5];
+        const playChime = () => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = notes[Math.floor(Math.random() * notes.length)];
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.15);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.6);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 2.7);
+        };
+        playChime();
+        chimeTimer = setInterval(playChime, 2400);
+        isPlaying = true;
+        document.getElementById('audio-label').textContent = 'CHIMES ON';
+        document.getElementById('audio-dot').classList.replace('bg-gold/50', 'bg-goldLight');
+      } else {
+        clearInterval(chimeTimer);
+        isPlaying = false;
+        document.getElementById('audio-label').textContent = 'PLAY AMBIENCE';
+        document.getElementById('audio-dot').classList.replace('bg-goldLight', 'bg-gold/50');
+      }
+    });
+  </script>
+</body>
+</html>
